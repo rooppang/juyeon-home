@@ -271,24 +271,19 @@
                         <div class="row g-3">
                             <div class="col-md-6">
                                 <label class="form-label fw-bold small">사업장 지역</label>
-                                <select id="calcRegion" class="form-select form-select-lg">
-                                    <option value="경남" selected>경남 (창원·김해·진주 등)</option>
-                                    <option value="부산">부산</option>
-                                    <option value="울산">울산</option>
-                                    <option value="대구">대구</option>
-                                    <option value="경북">경북</option>
-                                    <option value="서울">서울</option>
-                                    <option value="경기">경기</option>
-                                    <option value="인천">인천</option>
-                                    <option value="대전">대전</option>
-                                    <option value="세종">세종</option>
-                                    <option value="충북">충북</option>
-                                    <option value="충남">충남</option>
-                                    <option value="광주">광주</option>
-                                    <option value="전북">전북</option>
-                                    <option value="전남">전남</option>
-                                    <option value="강원">강원</option>
-                                    <option value="제주">제주</option>
+                               <select id="calcRegion" class="form-select form-select-lg">
+                                    <option value="창원" selected>창원</option>
+                                    <option value="마산">마산</option>
+                                    <option value="진해">진해</option>
+                                    <option value="함안">함안</option>
+                                    <option value="김해">김해</option>
+                                    <option value="진주">진주</option>
+                                    <option value="양산">양산</option>
+                                    <option value="거제">거제</option>
+                                    <option value="통영">통영</option>
+                                    <option value="사천">사천</option>
+                                    <option value="밀양">밀양</option>
+                                    <option value="그 외 경남">그 외 경남 지역</option>
                                 </select>
                             </div>
                             <div class="col-md-6">
@@ -534,27 +529,18 @@
         </div>
     </section>
 
-    <!-- 7. 지역별 상담 안내 (#regions) -->
+<!-- 7. 지역별 상담 안내 (#regions) -->
     <section id="regions" class="section-padding bg-light">
         <div class="container">
             <div class="text-center mb-5">
                 <span class="text-primary-custom fw-bold small text-uppercase">Service Area</span>
-                <h2 class="fw-bold mt-2">광역별 <span class="text-primary-custom">전기안전관리 상담 안내</span></h2>
-                <p class="text-muted">경남·부산·울산 중심 밀착 관리 및 전국 단위 상담을 지원합니다. 지역을 선택해 안내를 확인하세요.</p>
-            </div>
-
-            <div class="row g-2 g-md-3 mb-4" id="regionGrid">
-                <div class="col-4 col-md-3 col-lg-2"><div class="region-btn active" data-region="경남" data-desc="창원·김해·진주·양산·거제·통영·함안 등 18개 시·군 (본사 직영 신속 출동)"><strong>경남</strong><div class="small text-muted">18개 시·군</div></div></div>
-                <div class="col-4 col-md-3 col-lg-2"><div class="region-btn" data-region="부산" data-desc="강서·사상·사하·해운대·기장 등 16개 구·군 (녹산·신평 산업단지 집중 관리)"><strong>부산</strong><div class="small text-muted">16개 구·군</div></div></div>
-                <div class="col-4 col-md-3 col-lg-2"><div class="region-btn" data-region="울산" data-desc="남구·북구·울주군 등 5개 구·군 (국가산업단지 및 공장 설비 상담)"><strong>울산</strong><div class="small text-muted">5개 구·군</div></div></div>
-                <div class="col-4 col-md-3 col-lg-2"><div class="region-btn" data-region="대구" data-desc="달서·달성군 등 8개 구·군 (공장·물류·상가 설비 상담)"><strong>대구</strong><div class="small text-muted">8개 구·군</div></div></div>
-                <div class="col-4 col-md-3 col-lg-2"><div class="region-btn" data-region="경북" data-desc="구미·포항·경산·경주 등 22개 시·군 (제조공장·태양광 상담)"><strong>경북</strong><div class="small text-muted">22개 시·군</div></div></div>
-                <div class="col-4 col-md-3 col-lg-2"><div class="region-btn" data-region="전국 기타" data-desc="서울·경기·충청·호남·강원·제주 지역 (사업장 주소 및 설비 조건 확인 후 안내)"><strong>전국 기타</strong><div class="small text-muted">수도권·충청·호남</div></div></div>
+                <h2 class="fw-bold mt-2">전기안전관리 <span class="text-primary-custom">상담 안내</span></h2>
+                <p class="text-muted">경남 전지역 관리 상담을 지원합니다.</p>
             </div>
 
             <div class="p-4 bg-white rounded-4 border shadow-sm text-center" id="regionInfoBox">
                 <h5 class="fw-bold text-primary-custom mb-2"><i class="fas fa-map-marker-alt me-2"></i><span id="selectedRegionName">경남</span> 지역 상담 안내</h5>
-                <p class="text-muted mb-3" id="selectedRegionDesc">창원·김해·진주·양산·거제·통영·함안 등 18개 시·군 (본사 직영 신속 출동)</p>
+                <p class="text-muted mb-3" id="selectedRegionDesc">창원/마산/진해/김해/함안/통영/거제 등 경남 전역 시군(본사 직영 관리)</p>
                 <a href="#consult" class="btn btn-primary-custom rounded-pill px-4 fw-bold btn-sm">해당 지역 상담 신청하기</a>
             </div>
         </div>
@@ -835,8 +821,8 @@
                 return;
             }
 
-            // 지역별 적용률 (강원·대전·대구·제주 90%, 경남·부산 포함 그 외 85%)
-            const rate = ['강원', '대전', '대구', '제주'].includes(region) ? 0.90 : 0.85;
+            // 지역별 적용률 (창원·마산·진해·함안·김해 70%, 그 외 경남 지역 80%)
+            const rate = ['창원', '마산', '진해', '함안', '김해'].includes(region) ? 0.70 : 0.80;
             let base = getBaseFee(kw, isHigh);
             if (genKw > 0) {
                 base += Math.max(30000, genKw * 300); // 발전설비 가산 예시
