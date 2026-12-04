@@ -132,8 +132,45 @@ html, body {
 <section id="business" class="section-padding bg-light">
         <div class="container">
             <h2 class="section-title">BUSINESS AREA <span>& TECHNOLOGY</span></h2>
-           <div class="row g-4">
-                
+            <div class="row g-4">
+
+                <!-- ★ 대표 사업분야: 전기안전관리 (가로 3칸 통합 사이즈 / safety.html 이동) -->
+                <div class="col-12">
+                    <div class="card biz-card overflow-hidden border border-success border-opacity-25" onclick="location.href='safety.html'" style="cursor: pointer;">
+                        <div class="row g-0 align-items-center">
+                            <div class="col-lg-5">
+                                <img src="biz-safety.jpg" class="w-100 h-100" style="min-height: 250px; max-height: 340px; object-fit: cover;" alt="전기안전관리">
+                            </div>
+                            <div class="col-lg-7">
+                                <div class="card-body p-4 p-lg-5 d-flex flex-column h-100">
+                                    <div class="mb-2">
+                                        <span class="badge bg-success px-3 py-2 rounded-pill">핵심 주력 서비스</span>
+                                        <span class="badge bg-light text-primary-custom border px-3 py-2 rounded-pill ms-1">간편 견적 계산기 지원</span>
+                                    </div>
+                                    <h3 class="card-title fw-bold mb-3 mt-2">
+                                        <i class="fas fa-user-shield text-success me-2"></i>전기안전관리 대행
+                                    </h3>
+                                    <p class="card-text text-muted mb-4">
+                                        법정 전기안전관리 대행 및 정밀 직무고시 점검을 경남 전지역(창원·마산·진해·함안·김해 등) 본사 직영으로 신속·정확하게 수행합니다.
+                                    </p>
+                                    <div class="row g-2 small text-secondary mb-4">
+                                        <div class="col-sm-6"><i class="fas fa-check text-success me-2"></i>월차·분기·반기·연차 법정 정기점검</div>
+                                        <div class="col-sm-6"><i class="fas fa-check text-success me-2"></i>열화상·전력품질 첨단 계측 정밀진단</div>
+                                        <div class="col-sm-6"><i class="fas fa-check text-success me-2"></i>태양광·공장·빌딩 맞춤형 관리</div>
+                                        <div class="col-sm-6"><i class="fas fa-check text-success me-2"></i>비상 장애 발생 시 24시간 긴급출동</div>
+                                    </div>
+                                    <div class="mt-auto pt-3 border-top d-flex justify-content-between align-items-center">
+                                        <span class="text-primary-custom fw-bold">상세페이지 및 월 예상 견적 확인하기</span>
+                                        <span class="btn btn-primary-custom btn-sm rounded-pill px-4 fw-bold">
+                                            바로가기 <i class="fas fa-arrow-right ms-1"></i>
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
                 <!-- 1. 전기통신 공사 -->
                 <div class="col-lg-4 col-md-6">
                     <div class="card biz-card h-100" data-bs-toggle="modal" data-bs-target="#elecModal" style="cursor: pointer;">
@@ -191,26 +228,7 @@ html, body {
                     </div>
                 </div>
 
-                <!-- 4. 전기안전관리 (별도 페이지 safety.html로 이동) -->
-                <div class="col-lg-4 col-md-6">
-                    <div class="card biz-card h-100" onclick="location.href='safety.html'" style="cursor: pointer;">
-                        <img src="biz-safety.jpg" class="card-img-top biz-card-img" alt="전기안전관리">
-                        <div class="card-body biz-card-body d-flex flex-column">
-                            <h5 class="card-title fw-bold mb-3"><i class="fas fa-user-shield text-success me-2"></i>전기안전관리</h5>
-                            <p class="card-text text-muted small mb-3">법정 전기안전관리 대행 및 정밀 직무고시</p>
-                            <ul class="list-unstyled small text-secondary mb-4">
-                                <li><i class="fas fa-check me-2"></i>전기설비 안전점검</li>
-                                <li><i class="fas fa-check me-2"></i>24시간 긴급출동</li>
-                            </ul>
-                            <div class="mt-auto pt-3 border-top d-flex justify-content-between align-items-center text-primary-custom small fw-bold">
-                                <span>상세페이지 이동</span>
-                                <i class="fas fa-arrow-right"></i>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- 5. 직접생산 & R&D -->
+                <!-- 4. 직접생산 & R&D -->
                 <div class="col-lg-4 col-md-6">
                     <div class="card biz-card h-100" data-bs-toggle="modal" data-bs-target="#rndModal" style="cursor: pointer;">
                         <img src="biz-3.jpg" class="card-img-top biz-card-img" alt="R&D">
@@ -229,7 +247,7 @@ html, body {
                     </div>
                 </div>
 
-                <!-- 6. 산업안전제품 개발 -->
+                <!-- 5. 산업안전제품 개발 -->
                 <div class="col-lg-4 col-md-6">
                     <div class="card biz-card h-100 bg-primary-custom text-white" data-bs-toggle="modal" data-bs-target="#aiModal" style="cursor: pointer;">
                         <img src="biz-4.jpg" class="card-img-top biz-card-img opacity-75" alt="AI 솔루션">
@@ -248,8 +266,8 @@ html, body {
                     </div>
                 </div>
 
-               <!-- 7. 신재생에너지 -->
-               <div class="col-lg-4 col-md-6">
+                <!-- 6. 신재생에너지 -->
+                <div class="col-lg-4 col-md-6">
                     <div class="card biz-card h-100" data-bs-toggle="modal" data-bs-target="#solarModal" style="cursor: pointer;">
                         <img src="biz-solar.jpg" class="card-img-top biz-card-img" alt="신재생에너지">
                         <div class="card-body biz-card-body d-flex flex-column">
@@ -267,8 +285,8 @@ html, body {
                     </div>
                 </div>
 
-               <!-- 8. 전기차 충전 솔루션 -->
-               <div class="col-lg-4 col-md-6">
+                <!-- 7. 전기차 충전 솔루션 -->
+                <div class="col-lg-4 col-md-6">
                     <div class="card biz-card h-100" data-bs-toggle="modal" data-bs-target="#evModal" style="cursor: pointer;">
                         <img src="biz-ev.jpg" class="card-img-top biz-card-img" alt="전기차충전">
                         <div class="card-body biz-card-body d-flex flex-column">
@@ -286,8 +304,8 @@ html, body {
                     </div>
                 </div>
 
-               <!-- 9. ESS 에너지 저장 -->
-               <div class="col-lg-4 col-md-6">
+                <!-- 8. ESS 에너지 저장 -->
+                <div class="col-lg-4 col-md-6">
                     <div class="card biz-card h-100" data-bs-toggle="modal" data-bs-target="#essModal" style="cursor: pointer;">
                         <img src="biz-ess.jpg" class="card-img-top biz-card-img" alt="ESS">
                         <div class="card-body biz-card-body d-flex flex-column">
@@ -305,8 +323,8 @@ html, body {
                     </div>
                 </div>
 
-               <!-- 10. 국방/군사 시뮬레이터 (새로 추가됨) -->
-               <div class="col-lg-4 col-md-6">
+                <!-- 9. 국방/군사 시뮬레이터 -->
+                <div class="col-lg-4 col-md-6">
                     <div class="card biz-card h-100 bg-dark text-white" data-bs-toggle="modal" data-bs-target="#simModal" style="cursor: pointer;">
                         <img src="biz-sim.jpg" class="card-img-top biz-card-img opacity-75" alt="국방 시뮬레이터">
                         <div class="card-body biz-card-body d-flex flex-column">
@@ -323,9 +341,11 @@ html, body {
                         </div>
                     </div>
                 </div>
-         
-           </div>
+
+            </div>
         </div>
+    
+    </section>
     </section>
     <section class="section-padding bg-light">
         <div class="container">
