@@ -722,38 +722,65 @@
         </div>
     </div>
 
-    <!-- 모달 3: 기준 수수료표 -->
+<!-- 모달 3: 기준 수수료표 (2026년 한국전기안전공사 기준) -->
     <div class="modal fade" id="feeTableModal" tabindex="-1" aria-hidden="true">
         <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
             <div class="modal-content">
                 <div class="modal-header bg-primary-custom text-white">
-                    <h5 class="modal-title fw-bold">전기안전관리대행 월정 수수료 기준표 (참고용)</h5>
+                    <h5 class="modal-title fw-bold">2026년 한국전기안전공사 대행 수수료표 (VAT 별도)</h5>
                     <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
                 </div>
                 <div class="modal-body">
-                    <p class="small text-muted">아래 표는 계산기에 반영된 구간별 기준 수수료(부가세 별도) 예시이며, 실제 계약 시 (주)주연의 지역별·설비별 할인율이 적용됩니다.</p>
-                    <table class="table table-bordered table-striped text-center small">
-                        <thead class="table-light">
-                            <tr>
-                                <th>설비용량 (kW)</th>
-                                <th>고압 기준 (원/월)</th>
-                                <th>저압 기준 (원/월)</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr><td>100 kW 이하</td><td>125,000</td><td>105,000</td></tr>
-                            <tr><td>200 kW</td><td>165,000</td><td>140,000</td></tr>
-                            <tr><td>300 kW</td><td>205,000</td><td>175,000</td></tr>
-                            <tr><td>500 kW</td><td>285,000</td><td>245,000</td></tr>
-                            <tr><td>750 kW</td><td>380,000</td><td>325,000</td></tr>
-                            <tr><td>1,000 kW 미만</td><td>470,000</td><td>400,000</td></tr>
-                        </tbody>
-                    </table>
+                    <p class="small text-muted mb-3">한국전기안전공사 2026년 공개 기준표이며, (주)주연은 지역별 적용률(70~80%)을 반영해 합리적인 대행료를 산정합니다.</p>
+                    <div class="row g-3">
+                        <div class="col-md-5">
+                            <h6 class="fw-bold text-primary-custom">저압 기준 (원/월)</h6>
+                            <table class="table table-bordered table-sm text-center small">
+                                <thead class="table-light">
+                                    <tr><th>구분</th><th>수수료</th></tr>
+                                </thead>
+                                <tbody>
+                                    <tr><td>50kW 이하</td><td>94,900</td></tr>
+                                    <tr><td>50kW초과 ~ 100kW이하</td><td>108,500</td></tr>
+                                    <tr><td>100kW초과 ~ 200kW이하</td><td>123,700</td></tr>
+                                    <tr><td>200kW초과 ~ 300kW이하</td><td>141,500</td></tr>
+                                    <tr><td>300kW초과 ~ 400kW이하</td><td>216,100</td></tr>
+                                    <tr><td>400kW 초과</td><td>259,200</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="col-md-7">
+                            <h6 class="fw-bold text-primary-custom">고압 기준 (원/월)</h6>
+                            <table class="table table-bordered table-sm text-center small">
+                                <thead class="table-light">
+                                    <tr><th>구분</th><th>수수료</th></tr>
+                                </thead>
+                                <tbody>
+                                    <tr><td>100kW 이하</td><td>134,100</td></tr>
+                                    <tr><td>100kW초과 ~ 200kW이하</td><td>166,100</td></tr>
+                                    <tr><td>200kW초과 ~ 300kW이하</td><td>184,300</td></tr>
+                                    <tr><td>300kW초과 ~ 400kW이하</td><td>269,800</td></tr>
+                                    <tr><td>400kW초과 ~ 500kW이하</td><td>319,200</td></tr>
+                                    <tr><td>500kW초과 ~ 600kW이하</td><td>421,900</td></tr>
+                                    <tr><td>600kW초과 ~ 700kW이하</td><td>542,900</td></tr>
+                                    <tr><td>700kW초과 ~ 800kW이하</td><td>656,300</td></tr>
+                                    <tr><td>800kW초과 ~ 900kW이하</td><td>814,200</td></tr>
+                                    <tr><td>900kW초과 ~ 1,000kW이하</td><td>945,200</td></tr>
+                                    <tr><td>1,000kW초과 ~ 1,250kW이하</td><td>1,236,400</td></tr>
+                                    <tr><td>1,250kW초과 ~ 1,500kW이하</td><td>1,487,600</td></tr>
+                                    <tr><td>1,500kW초과 ~ 2,000kW이하</td><td>2,032,400</td></tr>
+                                    <tr><td>2,000kW초과 ~ 2,500kW미만</td><td>2,705,900</td></tr>
+                                    <tr><td>2,500kW초과 ~ 3,500kW까지</td><td>3,096,900</td></tr>
+                                    <tr><td>3,500kW초과 ~ 4,500kW까지</td><td>3,716,300</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
     </div>
-
+    
     <!-- 모달 4: 6대 전문 서비스 상세 모달 (동적 내용 표시) -->
     <div class="modal fade" id="serviceDetailModal" tabindex="-1" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered">
@@ -778,28 +805,36 @@
             document.getElementById('genKwWrap').classList.toggle('d-none', !this.checked);
         });
 
-        // 2. 전기안전관리비 간편 계산기 로직 (추후 회사 기준표에 맞게 숫자 수정 가능)
+// 2. 전기안전관리비 간편 계산기 로직 (2026년 한국전기안전공사 수수료표 기준)
         function getBaseFee(kw, isHigh) {
-            const tiersHigh = [
-                [100, 125000], [200, 165000], [300, 205000],
-                [500, 285000], [750, 380000], [1000, 470000]
-            ];
-            const tiersLow = [
-                [100, 105000], [200, 140000], [300, 175000],
-                [500, 245000], [750, 325000], [1000, 400000]
-            ];
-            const tiers = isHigh ? tiersHigh : tiersLow;
-
-            if (kw <= tiers[0][0]) return tiers[0][1];
-            for (let i = 1; i < tiers.length; i++) {
-                if (kw <= tiers[i][0]) {
-                    const [k1, f1] = tiers[i - 1];
-                    const [k2, f2] = tiers[i];
-                    return f1 + ((kw - k1) / (k2 - k1)) * (f2 - f1);
-                }
+            if (!isHigh) {
+                // 저압 기준
+                if (kw <= 50) return 94900;
+                if (kw <= 100) return 108500;
+                if (kw <= 200) return 123700;
+                if (kw <= 300) return 141500;
+                if (kw <= 400) return 216100;
+                return 259200; // 400kW 초과
+            } else {
+                // 고압 기준
+                if (kw <= 100) return 134100;
+                if (kw <= 200) return 166100;
+                if (kw <= 300) return 184300;
+                if (kw <= 400) return 269800;
+                if (kw <= 500) return 319200;
+                if (kw <= 600) return 421900;
+                if (kw <= 700) return 542900;
+                if (kw <= 800) return 656300;
+                if (kw <= 900) return 814200;
+                if (kw <= 1000) return 945200;
+                if (kw <= 1250) return 1236400;
+                if (kw <= 1500) return 1487600;
+                if (kw <= 2000) return 2032400;
+                if (kw < 2500) return 2705900;
+                if (kw <= 3500) return 3096900;
+                if (kw <= 4500) return 3716300;
+                return null; // 4,500kW 초과 별도 협의
             }
-            // 1,000kW 이상은 별도 협의 안내용 기본 추정치
-            return tiers[tiers.length - 1][1] + (kw - 1000) * 350;
         }
 
         document.getElementById('btnCalc').addEventListener('click', function() {
@@ -814,19 +849,22 @@
                 return;
             }
 
-            if (kw >= 1000) {
+            let base = getBaseFee(kw, isHigh);
+
+            if (base === null) {
                 document.getElementById('calcResultPrice').innerHTML = '상주 / 별도 협의';
                 document.getElementById('calcResultDetail').innerHTML =
-                    `${region} · ${isHigh ? '고압' : '저압'} ${kw.toLocaleString()}kW<br>1,000kW 이상 설비는 상주 위탁 또는 별도 검토 대상입니다.`;
+                    `${region} · ${isHigh ? '고압' : '저압'} ${kw.toLocaleString()}kW<br>4,500kW 초과 설비는 별도 검토 대상입니다.`;
                 return;
             }
 
             // 지역별 적용률 (창원·마산·진해·함안·김해 70%, 그 외 경남 지역 80%)
             const rate = ['창원', '마산', '진해', '함안', '김해'].includes(region) ? 0.70 : 0.80;
-            let base = getBaseFee(kw, isHigh);
+
             if (genKw > 0) {
-                base += Math.max(30000, genKw * 300); // 발전설비 가산 예시
+                base += Math.max(30000, genKw * 300); // 발전설비 가산
             }
+
             const estimated = Math.round((base * rate) / 1000) * 1000;
 
             document.getElementById('calcResultPrice').innerHTML =
@@ -834,9 +872,8 @@
             document.getElementById('calcResultDetail').innerHTML =
                 `${region} (${Math.round(rate * 100)}% 적용) · ${isHigh ? '고압' : '저압'} ${kw.toLocaleString()}kW` +
                 (genKw > 0 ? ` + 발전설비 ${genKw.toLocaleString()}kW` : '') +
-                `<br><span class="text-secondary">(부가세 별도 / 기준가 약 ${Math.round(base).toLocaleString()}원)</span>`;
+                `<br><span class="text-secondary">(부가세 별도 / 공사 기준가 ${base.toLocaleString()}원)</span>`;
         });
-
         // 3. 6대 전문 서비스 상세 모달 데이터
         const serviceDetails = {
             agency: {
