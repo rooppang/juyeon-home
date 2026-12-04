@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>전기안전관리대행 | (주)주연</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        html, body {
+            max-width: 100%;
+            overflow-x: hidden;
+            font-family: 'Noto Sans KR', sans-serif;
+            word-break: keep-all;
+            color: #222;
+        }
+        .text-primary-custom { color: #004ea2; }
+        .bg-primary-custom { background-color: #004ea2; }
+        .btn-primary-custom {
+            background-color: #004ea2;
+            border-color: #004ea2;
+            color: #fff;
+        }
+        .btn-primary-custom:hover {
+            background-color: #003a7a;
+            border-color: #003a7a;
+            color: #fff;
+        }
+        .section-padding { padding: 70px 0; }
+        @media (min-width: 992px) { .section-padding { padding: 95px 0; } }
+
+        /* 상단 히어로 섹션 */
+        .safety-hero {
+            background: linear-gradient(135deg, #061a33 0%, #003366 100%);
+            color: #fff;
+            padding: 120px 0 70px 0;
+        }
+        @media (min-width: 992px) {
+            .safety-hero { padding: 145px 0 90px 0; }
+        }
+        .hero-badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.12);
+            border: 1px solid rgba(255,255,255,0.25);
+            padding: 6px 16px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            margin-bottom: 18px;
+        }
+        .hero-photo-card {
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.35);
+            position: relative;
+        }
+        .hero-photo-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0,0,0,0.8));
+            padding: 25px 20px 15px;
+            color: #fff;
+        }
+
+        /* 카드 호버 효과 */
+        .hover-card {
+            border: 1px solid #e9ecef;
+            border-radius: 16px;
+            transition: transform 0.25s, box-shadow 0.25s;
+            height: 100%;
+        }
+        .hover-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 28px rgba(0, 78, 162, 0.12);
+        }
+
+        /* 관리대상 6개 카드 이미지 */
+        .target-img {
+            height: 180px;
+            object-fit: cover;
+            width: 100%;
+        }
+
+        /* 계산기 박스 */
+        .calc-box {
+            background: #fff;
+            border-radius: 20px;
+            box-shadow: 0 12px 35px rgba(0,0,0,0.08);
+            border: 1px solid #e2e8f0;
+        }
+        .calc-result-box {
+            background: linear-gradient(135deg, #f0f6ff 0%, #e6f0ff 100%);
+            border: 2px solid #004ea2;
+            border-radius: 16px;
+        }
+
+        /* 지역 버튼 */
+        .region-btn {
+            border: 1px solid #dee2e6;
+            border-radius: 12px;
+            background: #fff;
+            padding: 14px 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .region-btn:hover, .region-btn.active {
+            border-color: #004ea2;
+            background: #f0f6ff;
+            color: #004ea2;
+        }
+
+        /* 우측 하단 플로팅 버튼 */
+        .floating-bar {
+            position: fixed;
+            bottom: 24px;
+            right: 20px;
+            z-index: 1030;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .floating-btn {
+            border-radius: 50px;
+            padding: 12px 18px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.2);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 상단 네비게이션 -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white fixed-top shadow-sm py-3">
+        <div class="container">
+            <a class="navbar-brand fw-bold fs-4 text-primary-custom" href="index.html">
+                <i class="fas fa-building me-2"></i>(주)주연 <span class="fs-6 text-secondary fw-normal">| 전기안전관리</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#safetyNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="safetyNav">
+                <ul class="navbar-nav ms-auto fw-bold align-items-lg-center">
+                    <li class="nav-item"><a class="nav-link px-3" href="#calculator">간편 견적</a></li>
+                    <li class="nav-item"><a class="nav-link px-3" href="#services">서비스 안내</a></li>
+                    <li class="nav-item"><a class="nav-link px-3" href="#regions">지역 안내</a></li>
+                    <li class="nav-item"><a class="nav-link px-3" href="#faq">FAQ</a></li>
+                    <li class="nav-item"><a class="nav-link px-3 text-secondary" href="index.html"><i class="fas fa-home me-1"></i>메인으로</a></li>
+                    <li class="nav-item ms-lg-2 mt-2 mt-lg-0">
+                        <a href="#consult" class="btn btn-primary-custom rounded-pill px-4 fw-bold">무료 상담 신청</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 1. 히어로 섹션 -->
+    <header class="safety-hero">
+        <div class="container">
+            <div class="row align-items-center gy-5">
+                <div class="col-lg-7">
+                    <span class="hero-badge"><i class="fas fa-shield-alt me-2 text-warning"></i>(주)주연 · 전기안전관리대행 전문</span>
+                    <h1 class="display-5 fw-bold lh-base mb-4">
+                        사업장 조건을 확인하고<br>
+                        <span class="text-warning">필요한 범위</span>를 안내합니다
+                    </h1>
+                    <p class="fs-5 opacity-75 mb-4">
+                        설비 조건은 꼼꼼히, 관리 범위는 명확하게.<br>
+                        법정 정기점검부터 직무고시 정밀진단, 24시간 긴급출동까지<br class="d-none d-md-inline">
+                        국가기술자격 보유 전문 인력이 직접 관리합니다.
+                    </p>
+                    <div class="d-flex flex-wrap gap-3">
+                        <a href="#consult" class="btn btn-warning btn-lg fw-bold px-4 py-3 rounded-pill text-dark shadow">
+                            <i class="fas fa-file-signature me-2"></i>무료 상담 신청
+                        </a>
+                        <a href="tel:055-245-7100" class="btn btn-outline-light btn-lg fw-bold px-4 py-3 rounded-pill">
+                            <i class="fas fa-phone-alt me-2"></i>전화 상담 055-245-7100
+                        </a>
+                    </div>
+                </div>
+                <div class="col-lg-5">
+                    <div class="hero-photo-card">
+                        <!-- 사진 교체 위치: 실제 열화상 카메라 점검 사진 등으로 교체 -->
+                        <img src="biz-safety.jpg" class="img-fluid w-100" style="height: 360px; object-fit: cover;" alt="전기설비 현장 점검">
+                        <div class="hero-photo-caption">
+                            <span class="badge bg-success mb-1">현장에서 확인하는 전기안전</span>
+                            <div class="small opacity-90">(주)주연 전기안전관리팀 · 첨단 계측장비 정밀 점검</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 2. 신뢰 자료 공개 섹션 (관리대장 & 회사 정보) -->
+    <section class="section-padding bg-white">
+        <div class="container">
+            <div class="text-center mb-5">
+                <span class="text-primary-custom fw-bold small text-uppercase">Direct Verification</span>
+                <h2 class="fw-bold mt-2">설명보다 먼저, <span class="text-primary-custom">실제 자료</span>를 보여드립니다</h2>
+                <p class="text-muted">공장·상가·태양광 등 관리 현황과 (주)주연의 공식 정보를 투명하게 확인하세요.</p>
+            </div>
+
+            <div class="row g-4 align-items-stretch">
+                <!-- 좌측: 관리대장 예시 (클릭 시 확대) -->
+                <div class="col-lg-6">
+                    <div class="card hover-card p-4 bg-light border-0">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <h5 class="fw-bold mb-0"><i class="fas fa-clipboard-list text-primary-custom me-2"></i>점검 및 관리대장 예시</h5>
+                            <span class="badge bg-secondary">클릭 시 확대</span>
+                        </div>
+                        <div class="rounded overflow-hidden border bg-white mb-3" style="cursor: pointer;" data-bs-toggle="modal" data-bs-target="#ledgerModal">
+                            <!-- 사진 교체 위치: 고객 식별정보를 가린 관리대장 이미지(safety-ledger.jpg 등)로 교체 -->
+                            <img src="biz-safety.jpg" class="img-fluid w-100" style="height: 240px; object-fit: cover;" alt="공개용 관리대장 일부">
+                        </div>
+                        <p class="small text-muted mb-0">
+                            * 고객명·연락처·상세주소 등 식별정보는 비식별 처리되어 있습니다. 실제 점검 기록 및 직무고시 양식을 투명하게 관리합니다.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- 우측: 상담 주체 및 등록 정보 -->
+                <div class="col-lg-6">
+                    <div class="card hover-card p-4 d-flex flex-column justify-content-between">
+                        <div>
+                            <span class="badge bg-primary-custom mb-2">상담 주체를 분명하게</span>
+                            <h4 class="fw-bold mb-1">주식회사 주연</h4>
+                            <p class="text-muted small mb-4">대표이사 조양숙 · 2013년 설립 · ISO 통합인증 / 벤처기업</p>
+
+                            <div class="p-3 bg-light rounded-3 mb-3">
+                                <div class="fw-bold text-primary-custom mb-1"><i class="fas fa-phone-volume me-2"></i>대표 상담전화: 055-245-7100</div>
+                                <div class="small text-secondary">[본사] 경상남도 창원시 마산합포구 수산1길 144, 3층</div>
+                            </div>
+
+                            <h6 class="fw-bold mt-4 mb-2">점검 전, 범위부터 명확하게 확인합니다</h6>
+                            <p class="small text-muted mb-4">
+                                사업장 주소·설비용량·현재 선임 상태를 먼저 확인하고, 정전·무정전 점검 가능 범위와 법정 직무고시 준비사항을 상세히 안내해 드립니다.
+                            </p>
+                        </div>
+                        <div>
+                            <button class="btn btn-outline-primary w-100 fw-bold py-2" data-bs-toggle="modal" data-bs-target="#licenseModal">
+                                <i class="fas fa-id-card me-2"></i>사업자등록증 / 대행업 등록증 사본 보기
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. 전기안전관리비 간편 계산기 섹션 -->
+    <section id="calculator" class="section-padding bg-light">
+        <div class="container">
+            <div class="text-center mb-5">
+                <span class="badge bg-primary-custom px-3 py-2 rounded-pill mb-2">2026년 기준 수수료 반영 · 부가세 별도</span>
+                <h2 class="fw-bold">우리 사업장 전기안전관리비, <span class="text-primary-custom">간편하게 확인하세요</span></h2>
+                <p class="text-muted">한국전기안전공사 기준 수수료에 지역별 적용률을 반영해 월 예상금액을 연락처 입력 없이 바로 확인합니다.</p>
+            </div>
+
+            <div class="calc-box p-4 p-lg-5">
+                <div class="row g-4 align-items-center">
+                    <!-- 입력 폼 -->
+                    <div class="col-lg-7">
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold small">사업장 지역</label>
+                                <select id="calcRegion" class="form-select form-select-lg">
+                                    <option value="경남" selected>경남 (창원·김해·진주 등)</option>
+                                    <option value="부산">부산</option>
+                                    <option value="울산">울산</option>
+                                    <option value="대구">대구</option>
+                                    <option value="경북">경북</option>
+                                    <option value="서울">서울</option>
+                                    <option value="경기">경기</option>
+                                    <option value="인천">인천</option>
+                                    <option value="대전">대전</option>
+                                    <option value="세종">세종</option>
+                                    <option value="충북">충북</option>
+                                    <option value="충남">충남</option>
+                                    <option value="광주">광주</option>
+                                    <option value="전북">전북</option>
+                                    <option value="전남">전남</option>
+                                    <option value="강원">강원</option>
+                                    <option value="제주">제주</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold small">수전 구분</label>
+                                <div class="btn-group w-100" role="group">
+                                    <input type="radio" class="btn-check" name="voltageType" id="voltHigh" value="high" checked>
+                                    <label class="btn btn-outline-primary btn-lg" for="voltHigh">고압 (특고압)</label>
+                                    <input type="radio" class="btn-check" name="voltageType" id="voltLow" value="low">
+                                    <label class="btn btn-outline-primary btn-lg" for="voltLow">저압</label>
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label fw-bold small">수전 설비용량 (kW)</label>
+                                <div class="input-group input-group-lg">
+                                    <input type="number" id="calcKw" class="form-control" placeholder="예: 300" min="1" max="5000" value="300">
+                                    <span class="input-group-text fw-bold">kW</span>
+                                </div>
+                                <div class="form-text">대행 가능 범위: 일반적으로 수전용량 1,000kW 미만 (태양광 등 발전설비 별도 합산)</div>
+                            </div>
+                            <div class="col-12">
+                                <div class="form-check form-switch mt-2">
+                                    <input class="form-check-input" type="checkbox" id="hasGen">
+                                    <label class="form-check-label fw-bold" for="hasGen">태양광·비상발전기 등 발전설비가 있습니다</label>
+                                </div>
+                            </div>
+                            <div class="col-12 d-none" id="genKwWrap">
+                                <label class="form-label fw-bold small text-success">발전설비 용량 (kW)</label>
+                                <div class="input-group">
+                                    <input type="number" id="calcGenKw" class="form-control" placeholder="예: 100" min="0" value="0">
+                                    <span class="input-group-text">kW</span>
+                                </div>
+                            </div>
+                            <div class="col-12 mt-3">
+                                <button type="button" id="btnCalc" class="btn btn-primary-custom btn-lg w-100 fw-bold py-3 rounded-3">
+                                    <i class="fas fa-calculator me-2"></i>월 예상 견적 보기
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 결과 출력 박스 -->
+                    <div class="col-lg-5">
+                        <div class="calc-result-box p-4 text-center h-100 d-flex flex-column justify-content-center">
+                            <span class="text-primary-custom fw-bold small mb-2">월 예상 안전관리 대행료</span>
+                            <div id="calcResultPrice" class="display-6 fw-bold text-dark my-2">견적 계산 대기</div>
+                            <div id="calcResultDetail" class="small text-muted mb-3">
+                                지역·수전 구분·설비용량을 입력하고 버튼을 누르면 예상금액이 표시됩니다.
+                            </div>
+                            <hr class="my-3">
+                            <div class="fw-bold text-danger small mb-2">
+                                <i class="fas fa-tags me-1"></i>실제 상담 시 설비 조건에 따라 추가 할인 가능합니다
+                            </div>
+                            <a href="tel:055-245-7100" class="btn btn-dark fw-bold rounded-pill py-2 mb-2">
+                                <i class="fas fa-phone-alt me-2"></i>할인 상담 055-245-7100
+                            </a>
+                            <button type="button" class="btn btn-link btn-sm text-secondary text-decoration-none" data-bs-toggle="modal" data-bs-target="#feeTableModal">
+                                <i class="fas fa-table me-1"></i>산정 기준 수수료표 확인하기
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <p class="small text-muted mt-4 mb-0 text-center">
+                    * 예상가는 확정 견적이 아니며 부가세 별도 금액입니다. 최종 대행료는 현장 설비 구성, 점검 횟수, 직무고시 범위 확인 후 정확히 안내해 드립니다.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. 관리 대상별 솔루션 (6개 카드) -->
+    <section id="targets" class="section-padding bg-white">
+        <div class="container">
+            <div class="text-center mb-5">
+                <span class="text-primary-custom fw-bold small text-uppercase">Industrial Safety Management</span>
+                <h2 class="fw-bold mt-2">현장 특성에 맞는 <span class="text-primary-custom">전기안전관리 솔루션</span></h2>
+                <p class="text-muted">공장, 상가·빌딩, 물류센터, 아파트, 태양광, 학교 등 사업장 유형에 맞춘 정기점검 서비스를 제공합니다.</p>
+            </div>
+
+            <div class="row g-4">
+                <!-- 사진 교체 위치: 각 현장 유형별 이미지로 추후 교체 -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="card hover-card overflow-hidden">
+                        <img src="biz-1.jpg" class="target-img" alt="공장">
+                        <div class="card-body p-4">
+                            <h5 class="fw-bold mb-2">제조 공장 · 산업단지</h5>
+                            <p class="small text-muted mb-0">생산 라인 정전 예방, 특고압 수변전설비 및 대용량 동력 설비의 정밀 열화상·전력품질 진단.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="card hover-card overflow-hidden">
+                        <img src="biz-mech-new.jpg" class="target-img" alt="상가빌딩">
+                        <div class="card-body p-4">
+                            <h5 class="fw-bold mb-2">상가 · 업무용 빌딩</h5>
+                            <p class="small text-muted mb-0">승강기, 냉난방기, 비상발전기 등 다중이용시설의 무정전 점검 및 피크 전력 관리.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="card hover-card overflow-hidden">
+                        <img src="biz-3.jpg" class="target-img" alt="물류센터">
+                        <div class="card-body p-4">
+                            <h5 class="fw-bold mb-2">물류센터 · 냉동창고</h5>
+                            <p class="small text-muted mb-0">24시간 가동되는 냉동·공조 설비의 전력 안정성 확보 및 비상 긴급출동 체계 운영.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="card hover-card overflow-hidden">
+                        <img src="biz-fire-new.jpg" class="target-img" alt="아파트">
+                        <div class="card-body p-4">
+                            <h5 class="fw-bold mb-2">아파트 · 공동주택</h5>
+                            <p class="small text-muted mb-0">입주민 안전을 위한 변압기실 정밀점검, 세대 누전 예방 및 전기차 충전설비 안전관리.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="card hover-card overflow-hidden">
+                        <img src="biz-solar.jpg" class="target-img" alt="태양광발전소">
+                        <div class="card-body p-4">
+                            <h5 class="fw-bold mb-2">태양광 발전소</h5>
+                            <p class="small text-muted mb-0">인버터·접속반·모듈 이상 징후 점검, 발전량 저하 원인 분석 및 법정 정기점검 대행.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="card hover-card overflow-hidden">
+                        <img src="biz-safety.jpg" class="target-img" alt="학교 공공기관">
+                        <div class="card-body p-4">
+                            <h5 class="fw-bold mb-2">학교 · 공공기관</h5>
+                            <p class="small text-muted mb-0">법정 직무고시 완벽 이행, 방학·휴일 맞춤형 정전점검 및 관공서 행정 서류 지원.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. 철학 & 첨단 계측장비 -->
+    <section class="section-padding bg-light">
+        <div class="container">
+            <div class="text-center mb-5">
+                <span class="text-primary-custom fw-bold small text-uppercase">Our Philosophy</span>
+                <h2 class="fw-bold mt-2">기술의 완성은 <span class="text-primary-custom">안전</span>입니다</h2>
+                <p class="text-muted">육안 점검을 넘어, 첨단 계측 장비와 풍부한 현장 노하우로 보이지 않는 위험까지 사전에 차단합니다.</p>
+            </div>
+            <div class="row g-4 text-center">
+                <div class="col-md-4">
+                    <div class="p-4 bg-white rounded-4 shadow-sm h-100">
+                        <i class="fas fa-temperature-high fa-3x text-danger mb-3"></i>
+                        <h5 class="fw-bold">열화상 카메라 진단</h5>
+                        <p class="small text-muted mb-0">수배전반, 변압기, 차단기 접속부의 미세 과열을 비접촉으로 탐지하여 화재를 사전 예방합니다.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="p-4 bg-white rounded-4 shadow-sm h-100">
+                        <i class="fas fa-wave-square fa-3x text-primary-custom mb-3"></i>
+                        <h5 class="fw-bold">전력 품질 분석기</h5>
+                        <p class="small text-muted mb-0">역률, 고조파, 부하 불평형 및 최대수요전력을 정밀 계측하여 설비 효율과 요금을 최적화합니다.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="p-4 bg-white rounded-4 shadow-sm h-100">
+                        <i class="fas fa-tachometer-alt fa-3x text-success mb-3"></i>
+                        <h5 class="fw-bold">절연·접지 저항계</h5>
+                        <p class="small text-muted mb-0">전로 절연 상태와 접지 저항을 법정 기준에 맞춰 정기 측정하고 직무고시 기록을 관리합니다.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. 6대 전문 서비스 (#services) -->
+    <section id="services" class="section-padding bg-white">
+        <div class="container">
+            <div class="text-center mb-5">
+                <span class="text-primary-custom fw-bold small text-uppercase">Our Services</span>
+                <h2 class="fw-bold mt-2">전기안전관리 <span class="text-primary-custom">전문 서비스</span></h2>
+                <p class="text-muted">사업장 규모와 목적에 맞게 필요한 서비스를 선택하여 상담받으실 수 있습니다.</p>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6">
+                    <div class="card hover-card p-4 d-flex flex-column">
+                        <div class="text-primary-custom mb-3"><i class="fas fa-user-shield fa-2x"></i></div>
+                        <h5 class="fw-bold mb-2">전기안전관리대행</h5>
+                        <p class="small text-muted mb-4">사업장 주소와 설비 조건을 확인해 법정 정기점검, 선임 신고, 긴급 출동까지 원스톱으로 대행합니다.</p>
+                        <button class="btn btn-outline-primary btn-sm mt-auto fw-bold service-detail-btn" data-service="agency">
+                            자세히 보기 <i class="fas fa-arrow-right ms-1"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="card hover-card p-4 d-flex flex-column">
+                        <div class="text-primary-custom mb-3"><i class="fas fa-id-badge fa-2x"></i></div>
+                        <h5 class="fw-bold mb-2">상주 전기안전관리 위탁파견</h5>
+                        <p class="small text-muted mb-4">대용량 설비 등 상주 관리가 필요한 사업장에 검증된 전기안전관리 전문 인력을 위탁·파견합니다.</p>
+                        <button class="btn btn-outline-primary btn-sm mt-auto fw-bold service-detail-btn" data-service="resident">
+                            자세히 보기 <i class="fas fa-arrow-right ms-1"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="card hover-card p-4 d-flex flex-column">
+                        <div class="text-success mb-3"><i class="fas fa-solar-panel fa-2x"></i></div>
+                        <h5 class="fw-bold mb-2">태양광 특화관리</h5>
+                        <p class="small text-muted mb-4">태양광 발전설비 법정점검, 인버터·모듈 이상 징후 확인 및 발전 효율 유지를 특화 지원합니다.</p>
+                        <button class="btn btn-outline-primary btn-sm mt-auto fw-bold service-detail-btn" data-service="solar">
+                            자세히 보기 <i class="fas fa-arrow-right ms-1"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="card hover-card p-4 d-flex flex-column">
+                        <div class="text-warning mb-3"><i class="fas fa-bolt fa-2x"></i></div>
+                        <h5 class="fw-bold mb-2">한전 수전 합리화</h5>
+                        <p class="small text-muted mb-4">계약전력, 수전 방식, 변압기 용량 및 운용 조건을 검토해 합리적인 수전 구조 개선을 제안합니다.</p>
+                        <button class="btn btn-outline-primary btn-sm mt-auto fw-bold service-detail-btn" data-service="rational">
+                            자세히 보기 <i class="fas fa-arrow-right ms-1"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="card hover-card p-4 d-flex flex-column">
+                        <div class="text-danger mb-3"><i class="fas fa-coins fa-2x"></i></div>
+                        <h5 class="fw-bold mb-2">전기요금 절감 전문</h5>
+                        <p class="small text-muted mb-4">최대수요전력(피크), 역률, 요금제 및 기본요금 구조를 정밀 분석해 실질적인 요금 절감을 지원합니다.</p>
+                        <button class="btn btn-outline-primary btn-sm mt-auto fw-bold service-detail-btn" data-service="saving">
+                            자세히 보기 <i class="fas fa-arrow-right ms-1"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="card hover-card p-4 d-flex flex-column">
+                        <div class="text-info mb-3"><i class="fas fa-clipboard-check fa-2x"></i></div>
+                        <h5 class="fw-bold mb-2">전기직무고시 대행</h5>
+                        <p class="small text-muted mb-4">월간·분기·반기·연간 법정 점검 항목에 맞춰 측정 장비 점검, 기록 보존 및 관청 대응을 지원합니다.</p>
+                        <button class="btn btn-outline-primary btn-sm mt-auto fw-bold service-detail-btn" data-service="duty">
+                            자세히 보기 <i class="fas fa-arrow-right ms-1"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. 지역별 상담 안내 (#regions) -->
+    <section id="regions" class="section-padding bg-light">
+        <div class="container">
+            <div class="text-center mb-5">
+                <span class="text-primary-custom fw-bold small text-uppercase">Service Area</span>
+                <h2 class="fw-bold mt-2">광역별 <span class="text-primary-custom">전기안전관리 상담 안내</span></h2>
+                <p class="text-muted">경남·부산·울산 중심 밀착 관리 및 전국 단위 상담을 지원합니다. 지역을 선택해 안내를 확인하세요.</p>
+            </div>
+
+            <div class="row g-2 g-md-3 mb-4" id="regionGrid">
+                <div class="col-4 col-md-3 col-lg-2"><div class="region-btn active" data-region="경남" data-desc="창원·김해·진주·양산·거제·통영·함안 등 18개 시·군 (본사 직영 신속 출동)"><strong>경남</strong><div class="small text-muted">18개 시·군</div></div></div>
+                <div class="col-4 col-md-3 col-lg-2"><div class="region-btn" data-region="부산" data-desc="강서·사상·사하·해운대·기장 등 16개 구·군 (녹산·신평 산업단지 집중 관리)"><strong>부산</strong><div class="small text-muted">16개 구·군</div></div></div>
+                <div class="col-4 col-md-3 col-lg-2"><div class="region-btn" data-region="울산" data-desc="남구·북구·울주군 등 5개 구·군 (국가산업단지 및 공장 설비 상담)"><strong>울산</strong><div class="small text-muted">5개 구·군</div></div></div>
+                <div class="col-4 col-md-3 col-lg-2"><div class="region-btn" data-region="대구" data-desc="달서·달성군 등 8개 구·군 (공장·물류·상가 설비 상담)"><strong>대구</strong><div class="small text-muted">8개 구·군</div></div></div>
+                <div class="col-4 col-md-3 col-lg-2"><div class="region-btn" data-region="경북" data-desc="구미·포항·경산·경주 등 22개 시·군 (제조공장·태양광 상담)"><strong>경북</strong><div class="small text-muted">22개 시·군</div></div></div>
+                <div class="col-4 col-md-3 col-lg-2"><div class="region-btn" data-region="전국 기타" data-desc="서울·경기·충청·호남·강원·제주 지역 (사업장 주소 및 설비 조건 확인 후 안내)"><strong>전국 기타</strong><div class="small text-muted">수도권·충청·호남</div></div></div>
+            </div>
+
+            <div class="p-4 bg-white rounded-4 border shadow-sm text-center" id="regionInfoBox">
+                <h5 class="fw-bold text-primary-custom mb-2"><i class="fas fa-map-marker-alt me-2"></i><span id="selectedRegionName">경남</span> 지역 상담 안내</h5>
+                <p class="text-muted mb-3" id="selectedRegionDesc">창원·김해·진주·양산·거제·통영·함안 등 18개 시·군 (본사 직영 신속 출동)</p>
+                <a href="#consult" class="btn btn-primary-custom rounded-pill px-4 fw-bold btn-sm">해당 지역 상담 신청하기</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 8. 무료 상담 신청 섹션 (#consult) -->
+    <section id="consult" class="section-padding bg-primary-custom text-white">
+        <div class="container">
+            <div class="row g-5 align-items-center">
+                <div class="col-lg-5">
+                    <span class="badge bg-warning text-dark mb-3 px-3 py-2 rounded-pill">Direct Support</span>
+                    <h2 class="fw-bold mb-3">전기안전관리 전문가와<br>지금 바로 상담하세요</h2>
+                    <p class="opacity-75 mb-4">
+                        공장, 상가·빌딩, 물류센터, 태양광 발전설비까지.<br>
+                        전화 또는 아래 간편 양식으로 문의하시면 설비 조건에 맞는 최적의 관리 방안과 견적을 안내해 드립니다.
+                    </p>
+                    <div class="fs-2 fw-bold text-warning mb-3">
+                        <i class="fas fa-phone-alt me-2"></i>055-245-7100
+                    </div>
+                    <p class="small opacity-75 mb-0">
+                        이메일 문의: juyeon579@naver.com<br>
+                        운영시간: 평일 09:00 ~ 18:00 (긴급 장애 24시간 대응)
+                    </p>
+                </div>
+                <div class="col-lg-7">
+                    <div class="bg-white text-dark p-4 p-lg-5 rounded-4 shadow">
+                        <h5 class="fw-bold mb-4 text-primary-custom"><i class="fas fa-paper-plane me-2"></i>간편 무료 견적 / 상담 신청</h5>
+                        <form id="consultForm">
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label class="form-label small fw-bold">업체명 / 성함 *</label>
+                                    <input type="text" id="cName" class="form-control" placeholder="예: (주)OOO / 홍길동" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label small fw-bold">연락처 *</label>
+                                    <input type="tel" id="cPhone" class="form-control" placeholder="예: 010-0000-0000" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label small fw-bold">사업장 소재지</label>
+                                    <input type="text" id="cAddr" class="form-control" placeholder="예: 경남 창원시 마산회원구">
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label small fw-bold">설비용량 (선택)</label>
+                                    <input type="text" id="cKw" class="form-control" placeholder="예: 고압 300kW / 태양광 100kW">
+                                </div>
+                                <div class="col-12">
+                                    <label class="form-label small fw-bold">문의 내용</label>
+                                    <textarea id="cMsg" class="form-control" rows="3" placeholder="신규 선임, 대행업체 변경, 직무고시 점검 등 궁금한 사항을 적어주세요."></textarea>
+                                </div>
+                                <div class="col-12">
+                                    <button type="submit" class="btn btn-primary-custom btn-lg w-100 fw-bold">
+                                        이메일로 상담 내용 보내기
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 9. 자주 묻는 질문 (#faq) -->
+    <section id="faq" class="section-padding bg-white">
+        <div class="container">
+            <div class="text-center mb-5">
+                <span class="text-primary-custom fw-bold small text-uppercase">Frequently Asked Questions</span>
+                <h2 class="fw-bold mt-2">상담 전 <span class="text-primary-custom">자주 묻는 질문</span></h2>
+            </div>
+
+            <div class="accordion shadow-sm rounded-4 overflow-hidden" id="faqAccordion">
+                <div class="accordion-item">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">
+                            Q. 전기안전관리대행 비용은 어떻게 산정되나요?
+                        </button>
+                    </h2>
+                    <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+                        <div class="accordion-body text-muted">
+                            한국전기안전공사 기준 수수료를 바탕으로 사업장 규모, 수전설비 용량(kW), 발전설비 유무, 점검 범위(직무고시 포함 여부)에 따라 산정됩니다. 상단의 간편 계산기로 예상 금액을 먼저 확인하신 뒤 전화 상담을 통해 정확한 조건과 할인 견적을 안내받으실 수 있습니다.
+                        </div>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button collapsed fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">
+                            Q. 기존 대행업체에서 (주)주연으로 변경하는 절차가 복잡한가요?
+                        </button>
+                    </h2>
+                    <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                        <div class="accordion-body text-muted">
+                            전혀 복잡하지 않습니다. 기존 업체의 해임 일정에 맞춰 한국전기기술인협회 선임 신고 및 한전·안전공사 관련 행정 절차를 (주)주연에서 원스톱으로 대행해 드립니다.
+                        </div>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button collapsed fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">
+                            Q. 태양광 발전설비도 전기안전관리 대행이 가능한가요?
+                        </button>
+                    </h2>
+                    <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                        <div class="accordion-body text-muted">
+                            네, 가능합니다. (주)주연은 태양광 시공 및 유지보수 역량을 함께 보유하고 있어 발전설비 법정점검, 인버터 이상 점검, 열화상 진단까지 태양광 현장에 특화된 안전관리를 제공합니다.
+                        </div>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button collapsed fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#faq4">
+                            Q. 급하게 전기안전관리자 선임이 필요한 경우도 가능한가요?
+                        </button>
+                    </h2>
+                    <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                        <div class="accordion-body text-muted">
+                            사업장 주소, 설비 용량 및 현재 선임 상태를 확인한 뒤 가용 인력 배치를 통해 가장 빠른 일정으로 선임 신고 및 현장 점검이 진행되도록 지원해 드립니다.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 푸터 -->
+    <footer class="bg-dark text-white py-5">
+        <div class="container">
+            <div class="row gy-4 align-items-center">
+                <div class="col-lg-5">
+                    <h4 class="fw-bold text-primary-custom mb-2">(주)주연</h4>
+                    <p class="small opacity-75 mb-0">전기·통신·소방·기계설비 및 전기안전관리 전문기업</p>
+                </div>
+                <div class="col-lg-7 text-lg-end small opacity-75">
+                    <div>[본사] 창원시 마산합포구 수산1길 144, 3층 | [공장] 창원시 마산회원구 봉암북7길 21</div>
+                    <div class="mt-1">TEL. 055-245-7100 | E-mail. juyeon579@naver.com</div>
+                    <div class="mt-2 opacity-50">&copy; 2026 JUYEON Co., Ltd. All Rights Reserved.</div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 우측 하단 플로팅 버튼 -->
+    <div class="floating-bar">
+        <a href="#calculator" class="floating-btn bg-white text-primary-custom border border-primary">
+            <i class="fas fa-calculator"></i> 간편견적
+        </a>
+        <a href="tel:055-245-7100" class="floating-btn bg-primary-custom text-white">
+            <i class="fas fa-phone-alt"></i> 전화상담
+        </a>
+    </div>
+
+    <!-- 모달 1: 관리대장 확대 보기 -->
+    <div class="modal fade" id="ledgerModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title fw-bold">공개용 관리대장 예시</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body text-center">
+                    <!-- 사진 교체 위치: 확대될 관리대장 원본 이미지 -->
+                    <img src="biz-safety.jpg" class="img-fluid rounded" alt="관리대장 확대">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 모달 2: 사업자등록증 / 대행업 등록증 보기 -->
+    <div class="modal fade" id="licenseModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title fw-bold">(주)주연 사업자등록증 / 등록증 사본</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body text-center">
+                    <!-- 사진 교체 위치: 개인정보 가린 사업자등록증/대행업 등록증 이미지(license.jpg 등)로 교체 -->
+                    <div class="p-5 bg-light rounded border text-muted">
+                        <i class="fas fa-file-contract fa-3x mb-3 text-primary-custom"></i>
+                        <p class="mb-0">이곳에 <strong>(주)주연 사업자등록증 및 전기안전관리대행업 등록증 이미지</strong>를 연결하세요.<br>(<code>&lt;img src="license.jpg" class="img-fluid"&gt;</code>)</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 모달 3: 기준 수수료표 -->
+    <div class="modal fade" id="feeTableModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header bg-primary-custom text-white">
+                    <h5 class="modal-title fw-bold">전기안전관리대행 월정 수수료 기준표 (참고용)</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p class="small text-muted">아래 표는 계산기에 반영된 구간별 기준 수수료(부가세 별도) 예시이며, 실제 계약 시 (주)주연의 지역별·설비별 할인율이 적용됩니다.</p>
+                    <table class="table table-bordered table-striped text-center small">
+                        <thead class="table-light">
+                            <tr>
+                                <th>설비용량 (kW)</th>
+                                <th>고압 기준 (원/월)</th>
+                                <th>저압 기준 (원/월)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>100 kW 이하</td><td>125,000</td><td>105,000</td></tr>
+                            <tr><td>200 kW</td><td>165,000</td><td>140,000</td></tr>
+                            <tr><td>300 kW</td><td>205,000</td><td>175,000</td></tr>
+                            <tr><td>500 kW</td><td>285,000</td><td>245,000</td></tr>
+                            <tr><td>750 kW</td><td>380,000</td><td>325,000</td></tr>
+                            <tr><td>1,000 kW 미만</td><td>470,000</td><td>400,000</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 모달 4: 6대 전문 서비스 상세 모달 (동적 내용 표시) -->
+    <div class="modal fade" id="serviceDetailModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header bg-primary-custom text-white">
+                    <h5 class="modal-title fw-bold" id="sdTitle">서비스 상세 안내</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body" id="sdBody"></div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">닫기</button>
+                    <a href="#consult" class="btn btn-primary-custom" onclick="bootstrap.Modal.getInstance(document.getElementById('serviceDetailModal')).hide();">상담 신청하기</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // 1. 발전설비 체크박스 토글
+        document.getElementById('hasGen').addEventListener('change', function() {
+            document.getElementById('genKwWrap').classList.toggle('d-none', !this.checked);
+        });
+
+        // 2. 전기안전관리비 간편 계산기 로직 (추후 회사 기준표에 맞게 숫자 수정 가능)
+        function getBaseFee(kw, isHigh) {
+            const tiersHigh = [
+                [100, 125000], [200, 165000], [300, 205000],
+                [500, 285000], [750, 380000], [1000, 470000]
+            ];
+            const tiersLow = [
+                [100, 105000], [200, 140000], [300, 175000],
+                [500, 245000], [750, 325000], [1000, 400000]
+            ];
+            const tiers = isHigh ? tiersHigh : tiersLow;
+
+            if (kw <= tiers[0][0]) return tiers[0][1];
+            for (let i = 1; i < tiers.length; i++) {
+                if (kw <= tiers[i][0]) {
+                    const [k1, f1] = tiers[i - 1];
+                    const [k2, f2] = tiers[i];
+                    return f1 + ((kw - k1) / (k2 - k1)) * (f2 - f1);
+                }
+            }
+            // 1,000kW 이상은 별도 협의 안내용 기본 추정치
+            return tiers[tiers.length - 1][1] + (kw - 1000) * 350;
+        }
+
+        document.getElementById('btnCalc').addEventListener('click', function() {
+            const region = document.getElementById('calcRegion').value;
+            const isHigh = document.getElementById('voltHigh').checked;
+            const kw = parseFloat(document.getElementById('calcKw').value) || 0;
+            const hasGen = document.getElementById('hasGen').checked;
+            const genKw = hasGen ? (parseFloat(document.getElementById('calcGenKw').value) || 0) : 0;
+
+            if (kw <= 0) {
+                alert('설비용량(kW)을 입력해 주세요.');
+                return;
+            }
+
+            if (kw >= 1000) {
+                document.getElementById('calcResultPrice').innerHTML = '상주 / 별도 협의';
+                document.getElementById('calcResultDetail').innerHTML =
+                    `${region} · ${isHigh ? '고압' : '저압'} ${kw.toLocaleString()}kW<br>1,000kW 이상 설비는 상주 위탁 또는 별도 검토 대상입니다.`;
+                return;
+            }
+
+            // 지역별 적용률 (강원·대전·대구·제주 90%, 경남·부산 포함 그 외 85%)
+            const rate = ['강원', '대전', '대구', '제주'].includes(region) ? 0.90 : 0.85;
+            let base = getBaseFee(kw, isHigh);
+            if (genKw > 0) {
+                base += Math.max(30000, genKw * 300); // 발전설비 가산 예시
+            }
+            const estimated = Math.round((base * rate) / 1000) * 1000;
+
+            document.getElementById('calcResultPrice').innerHTML =
+                `약 <span class="text-primary-custom">${estimated.toLocaleString()}</span>원 <span class="fs-6 fw-normal text-muted">/ 월</span>`;
+            document.getElementById('calcResultDetail').innerHTML =
+                `${region} (${Math.round(rate * 100)}% 적용) · ${isHigh ? '고압' : '저압'} ${kw.toLocaleString()}kW` +
+                (genKw > 0 ? ` + 발전설비 ${genKw.toLocaleString()}kW` : '') +
+                `<br><span class="text-secondary">(부가세 별도 / 기준가 약 ${Math.round(base).toLocaleString()}원)</span>`;
+        });
+
+        // 3. 6대 전문 서비스 상세 모달 데이터
+        const serviceDetails = {
+            agency: {
+                title: '전기안전관리대행',
+                body: '<p>전기안전관리법에 따라 일정 규모 이하(통상 1,000kW 미만)의 자가용 전기설비에 대해 국가기술자격자가 정기 방문하여 점검을 대행합니다.</p><ul><li>월차·분기·반기·연차 법정 정기점검 수행</li><li>전기안전관리자 선임/해임 행정 신고 대행</li><li>정전·누전 등 비상 상황 발생 시 24시간 긴급 출동</li></ul>'
+            },
+            resident: {
+                title: '상주 전기안전관리 위탁파견',
+                body: '<p>수전용량 1,000kW 이상 대형 공장, 빌딩, 물류센터 등 상주 안전관리자가 필요한 현장에 전문 인력을 위탁·파견합니다.</p><ul><li>자격 요건에 맞는 전담 안전관리자 배치</li><li>인력 공백 없는 안정적 운영 및 기술 지원</li><li>본사 기술팀의 정밀 진단 장비 연계 지원</li></ul>'
+            },
+            solar: {
+                title: '태양광 특화관리',
+                body: '<p>태양광 발전소의 안정적인 수익 확보와 화재 예방을 위한 특화 안전관리 서비스입니다.</p><ul><li>인버터·접속반·수배전반 정기 점검 및 직무고시 수행</li><li>열화상 카메라를 활용한 모듈 핫스팟 및 과열 진단</li><li>발전량 저하 원인 분석 및 긴급 복구 지원</li></ul>'
+            },
+            rational: {
+                title: '한전 수전 합리화',
+                body: '<p>사업장 실제 부하 패턴 대비 과도하게 책정된 계약전력이나 비효율적인 수전 방식을 진단하여 개선합니다.</p><ul><li>변압기 용량 및 계약전력 적정성 검토</li><li>수전 설비 증설·감설 및 한전 협의 대행</li><li>전기공사업 면허 보유로 진단부터 시공까지 일괄 처리</li></ul>'
+            },
+            saving: {
+                title: '전기요금 절감 전문',
+                body: '<p>한전 고지서와 실제 전력 사용 패턴을 분석하여 불필요한 기본요금과 추가요금을 줄여드립니다.</p><ul><li>최대수요전력(피크) 분석 및 관리 방안 제시</li><li>역률 개선(진상/지상)을 통한 요금 감액</li><li>사업장 특성에 맞는 최적 요금제(선택Ⅰ·Ⅱ·Ⅲ) 비교</li></ul>'
+            },
+            duty: {
+                title: '전기직무고시 대행',
+                body: '<p>전기안전관리자의 직무에 관한 고시(산업통상자원부 고시)에 따른 법정 점검 기록과 계측 업무를 완벽하게 수행합니다.</p><ul><li>열화상 측정, 절연·접지저항 측정, 전력품질 분석</li><li>월간·분기·반기·연간 법정 서식 작성 및 보관</li><li>한국전기안전공사 정기검사 수검 대응 지원</li></ul>'
+            }
+        };
+
+        document.querySelectorAll('.service-detail-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const data = serviceDetails[this.dataset.service];
+                document.getElementById('sdTitle').textContent = data.title;
+                document.getElementById('sdBody').innerHTML = data.body;
+                new bootstrap.Modal(document.getElementById('serviceDetailModal')).show();
+            });
+        });
+
+        // 4. 광역별 지역 선택 버튼
+        document.querySelectorAll('.region-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.region-btn').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                document.getElementById('selectedRegionName').textContent = this.dataset.region;
+                document.getElementById('selectedRegionDesc').textContent = this.dataset.desc;
+            });
+        });
+
+        // 5. 상담 신청 폼 (mailto 연결)
+        document.getElementById('consultForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('cName').value;
+            const phone = document.getElementById('cPhone').value;
+            const addr = document.getElementById('cAddr').value;
+            const kw = document.getElementById('cKw').value;
+            const msg = document.getElementById('cMsg').value;
+
+            const subject = encodeURIComponent(`[전기안전관리 상담신청] ${name}`);
+            const body = encodeURIComponent(
+                `업체명/성함: ${name}\n연락처: ${phone}\n소재지: ${addr}\n설비용량: ${kw}\n\n문의내용:\n${msg}`
+            );
+            window.location.href = `mailto:juyeon579@naver.com?subject=${subject}&body=${body}`;
+        });
+    </script>
+</body>
+</html>
