@@ -133,6 +133,22 @@
             align-items: center;
             gap: 8px;
         }
+
+        /* 현장 중심 안전관리 프로세스 - 이 섹션에만 적용 */
+        #safety-process .process-card { border: 1px solid #e4ebf4; background: #fff; }
+        #safety-process .process-eyebrow { color: #004ea2; font-size: .76rem; font-weight: 800; letter-spacing: .075em; }
+        #safety-process .process-photo { height: 242px; object-fit: cover; border-radius: 12px; display: block; }
+        #safety-process .process-feature { padding: 10px 9px; border-radius: 9px; background: #f3f7fc; font-size: .81rem; font-weight: 600; color: #34445a; height: 100%; }
+        #safety-process .process-steps { border-top: 1px solid #e8edf4; }
+        #safety-process .process-step { display: flex; align-items: flex-start; gap: 14px; padding: 12px 0; border-bottom: 1px solid #e8edf4; }
+        #safety-process .process-number { flex: 0 0 38px; height: 38px; display: grid; place-items: center; border-radius: 10px; background: #eef4fc; color: #004ea2; font-size: .85rem; font-weight: 800; }
+        #safety-process .process-step h6 { font-size: .94rem; font-weight: 700; margin: 0 0 3px; }
+        #safety-process .process-step p { font-size: .8rem; color: #687589; margin: 0; line-height: 1.5; }
+        #safety-process .process-company { background: #f4f7fb; border: 1px solid #e8edf4; }
+        @media (max-width: 575.98px) {
+            #safety-process .process-photo { height: 205px; }
+            #safety-process .process-feature { font-size: .77rem; }
+        }
     </style>
 </head>
 <body>
@@ -199,56 +215,61 @@
         </div>
     </header>
 
-    <!-- 2. 신뢰 자료 공개 섹션 (관리대장 & 회사 정보) -->
-    <section class="section-padding bg-white">
+    <!-- 2. (주)주연 현장 중심 전기안전관리 프로세스 -->
+    <section class="section-padding bg-white" id="safety-process">
         <div class="container">
             <div class="text-center mb-5">
-                <span class="text-primary-custom fw-bold small text-uppercase">Direct Verification</span>
-                <h2 class="fw-bold mt-2">설명보다 먼저, <span class="text-primary-custom">실제 자료</span>를 보여드립니다</h2>
-                <p class="text-muted">공장·상가·태양광 등 관리 현황과 (주)주연의 공식 정보를 투명하게 확인하세요.</p>
+                <span class="text-primary-custom fw-bold small text-uppercase">JUYEON SAFETY MANAGEMENT</span>
+                <h2 class="fw-bold mt-2">전기설비의 안전, <span class="text-primary-custom">체계적인 관리</span>에서 시작됩니다</h2>
+                <p class="text-muted mb-0">현장 점검부터 결과 기록, 개선사항 안내까지. (주)주연은 사업장의 설비 특성에 맞춘 전기안전관리 서비스를 제공합니다.</p>
             </div>
 
             <div class="row g-4 align-items-stretch">
-                <!-- 좌측: 관리대장 예시 (클릭 시 확대) -->
+                <!-- 좌측: 현장 점검 소개 (기존 사진 자산 유지) -->
                 <div class="col-lg-6">
-                    <div class="card hover-card p-4 bg-light border-0">
-                        <div class="d-flex justify-content-between align-items-center mb-3">
-                            <h5 class="fw-bold mb-0"><i class="fas fa-clipboard-list text-primary-custom me-2"></i>점검 및 관리대장 예시</h5>
-                            <span class="badge bg-secondary">클릭 시 확대</span>
+                    <div class="card hover-card process-card h-100 overflow-hidden">
+                        <div class="p-4 pb-3">
+                            <div class="process-eyebrow mb-2"><i class="fas fa-tools me-2"></i>FIELD INSPECTION</div>
+                            <h4 class="fw-bold mb-2">현장 중심의 정밀 안전점검</h4>
+                            <p class="text-muted small mb-0">수변전설비와 주요 전기설비의 운전 상태를 확인하고, 필요한 계측을 통해 위험요소를 사전에 파악합니다.</p>
                         </div>
-                        <div class="rounded overflow-hidden border bg-white mb-3" style="cursor: pointer;" data-bs-toggle="modal" data-bs-target="#ledgerModal">
-                            <!-- 사진 교체 위치: 고객 식별정보를 가린 관리대장 이미지(safety-ledger.jpg 등)로 교체 -->
-                            <img src="biz-safety.jpg" class="img-fluid w-100" style="height: 240px; object-fit: cover;" alt="공개용 관리대장 일부">
+                        <div class="px-4">
+                            <img src="biz-safety.jpg" class="process-photo w-100" alt="전기설비 점검 작업 이미지">
                         </div>
-                        <p class="small text-muted mb-0">
-                            * 고객명·연락처·상세주소 등 식별정보는 비식별 처리되어 있습니다. 실제 점검 기록 및 직무고시 양식을 투명하게 관리합니다.
-                        </p>
+                        <div class="p-4 pt-3 mt-auto">
+                            <div class="row g-2">
+                                <div class="col-sm-6"><div class="process-feature"><i class="fas fa-check-circle text-success me-2"></i>수변전설비 상태 점검</div></div>
+                                <div class="col-sm-6"><div class="process-feature"><i class="fas fa-check-circle text-success me-2"></i>열화상 과열 징후 확인</div></div>
+                                <div class="col-sm-6"><div class="process-feature"><i class="fas fa-check-circle text-success me-2"></i>절연·접지 상태 측정</div></div>
+                                <div class="col-sm-6"><div class="process-feature"><i class="fas fa-check-circle text-success me-2"></i>점검 결과 및 개선 안내</div></div>
+                            </div>
+                        </div>
                     </div>
                 </div>
 
-                <!-- 우측: 상담 주체 및 등록 정보 -->
+                <!-- 우측: 관리 절차 및 회사 정보 / 등록증 열람 유지 -->
                 <div class="col-lg-6">
-                    <div class="card hover-card p-4 d-flex flex-column justify-content-between">
-                        <div>
-                            <span class="badge bg-primary-custom mb-2">상담 주체를 분명하게</span>
-                            <h4 class="fw-bold mb-1">주식회사 주연</h4>
-                            <p class="text-muted small mb-4">대표이사 조양숙 · 2013년 설립 · ISO 통합인증 / 벤처기업</p>
+                    <div class="card hover-card process-card h-100 p-4 d-flex flex-column">
+                        <div class="process-eyebrow mb-2"><i class="fas fa-clipboard-check me-2"></i>MANAGEMENT PROCESS</div>
+                        <h4 class="fw-bold mb-2">점검부터 기록관리까지, 체계적인 안전관리</h4>
+                        <p class="text-muted small mb-3">사업장별 설비 조건을 검토하고 점검·기록·후속관리 순서로 필요한 업무를 진행합니다.</p>
 
-                            <div class="p-3 bg-light rounded-3 mb-3">
-                                <div class="fw-bold text-primary-custom mb-1"><i class="fas fa-phone-volume me-2"></i>대표 상담전화: 055-245-7100</div>
-                                <div class="small text-secondary">[본사] 경상남도 창원시 마산합포구 수산1길 144, 3층</div>
-                            </div>
+                        <div class="process-steps mb-3">
+                            <div class="process-step"><span class="process-number">01</span><div><h6>설비 현황 파악</h6><p>수전용량·발전설비·안전관리자 선임 상태 확인</p></div></div>
+                            <div class="process-step"><span class="process-number">02</span><div><h6>점검 계획 수립</h6><p>사업장별 점검 범위와 주기, 작업 조건 검토</p></div></div>
+                            <div class="process-step"><span class="process-number">03</span><div><h6>점검 및 결과 기록</h6><p>전기설비 계측·점검 결과와 개선 필요사항 정리</p></div></div>
+                            <div class="process-step"><span class="process-number">04</span><div><h6>지속적인 안전관리</h6><p>개선사항 안내와 후속 점검 등 관리 지원</p></div></div>
+                        </div>
 
-                            <h6 class="fw-bold mt-4 mb-2">점검 전, 범위부터 명확하게 확인합니다</h6>
-                            <p class="small text-muted mb-4">
-                                사업장 주소·설비용량·현재 선임 상태를 먼저 확인하고, 정전·무정전 점검 가능 범위와 법정 직무고시 준비사항을 상세히 안내해 드립니다.
-                            </p>
+                        <div class="process-company p-3 rounded-3 mt-auto mb-3">
+                            <div class="fw-bold mb-1">주식회사 주연 <span class="fw-normal text-muted small ms-1">대표이사 조양숙 · 2013년 설립</span></div>
+                            <div class="small text-secondary mb-1">ISO 통합인증 / 벤처기업</div>
+                            <div class="fw-bold text-primary-custom"><i class="fas fa-phone-alt me-2"></i>055-245-7100</div>
+                            <div class="small text-secondary mt-1">[본사] 경상남도 창원시 마산합포구 수산1길 144, 3층</div>
                         </div>
-                        <div>
-                            <button class="btn btn-outline-primary w-100 fw-bold py-2" data-bs-toggle="modal" data-bs-target="#licenseModal">
-                                <i class="fas fa-id-card me-2"></i>대행업 등록증 사본 보기
-                            </button>
-                        </div>
+                        <button type="button" class="btn btn-outline-primary w-100 fw-bold py-2" data-bs-toggle="modal" data-bs-target="#licenseModal">
+                            <i class="fas fa-id-card me-2"></i>대행업 등록증 사본 보기
+                        </button>
                     </div>
                 </div>
             </div>
