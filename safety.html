@@ -921,20 +921,43 @@
             });
         });
 
-        // 5. 상담 신청 폼 (mailto 연결)
-        document.getElementById('consultForm').addEventListener('submit', function(e) {
+// 5. 상담 신청 폼 (웹에서 바로 메일 전송 - FormSubmit 연동)
+        document.getElementById('consultForm').addEventListener('submit', async function(e) {
             e.preventDefault();
-            const name = document.getElementById('cName').value;
-            const phone = document.getElementById('cPhone').value;
-            const addr = document.getElementById('cAddr').value;
-            const kw = document.getElementById('cKw').value;
-            const msg = document.getElementById('cMsg').value;
+            const btn = this.querySelector('button[type="submit"]');
+            const originalText = btn.innerHTML;
+            btn.disabled = true;
+            btn.innerHTML = '전송 중...';
 
-            const subject = encodeURIComponent(`[전기안전관리 상담신청] ${name}`);
-            const body = encodeURIComponent(
-                `업체명/성함: ${name}\n연락처: ${phone}\n소재지: ${addr}\n설비용량: ${kw}\n\n문의내용:\n${msg}`
-            );
-            window.location.href = `mailto:juyeon579@naver.com?subject=${subject}&body=${body}`;
+            const payload = {
+                _subject: `[전기안전관리 상담신청] ${document.getElementById('cName').value}`,
+                업체명_성함: document.getElementById('cName').value,
+                연락처: document.getElementById('cPhone').value,
+                사업장_소재지: document.getElementById('cAddr').value || '미입력',
+                설비용량: document.getElementById('cKw').value || '미입력',
+                문의내용: document.getElementById('cMsg').value || '없음',
+                _template: 'table',
+                _captcha: 'false'
+            };
+
+            try {
+                const res = await fetch('https://formsubmit.co/ajax/juyeon579@naver.com', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                if (res.ok) {
+                    alert('상담 신청이 정상적으로 접수되었습니다. 확인 후 빠르게 연락드리겠습니다.');
+                    this.reset();
+                } else {
+                    alert('전송 중 오류가 발생했습니다. 전화(055-245-7100)로 문의해 주세요.');
+                }
+            } catch (err) {
+                alert('네트워크 오류가 발생했습니다. 전화(055-245-7100)로 문의해 주세요.');
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = originalText;
+            }
         });
     </script>
 </body>
