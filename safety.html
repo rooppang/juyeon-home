@@ -137,7 +137,13 @@
         /* 현장 중심 안전관리 프로세스 - 이 섹션에만 적용 */
         #safety-process .process-card { border: 1px solid #e4ebf4; background: #fff; }
         #safety-process .process-eyebrow { color: #004ea2; font-size: .76rem; font-weight: 800; letter-spacing: .075em; }
-        #safety-process .process-photo { height: 242px; object-fit: cover; border-radius: 12px; display: block; }
+        #safety-process .process-photo {
+            width: 100%;
+            height: auto;
+            object-fit: contain;
+            border-radius: 12px;
+            display: block;
+        }
         #safety-process .process-feature { padding: 10px 9px; border-radius: 9px; background: #f3f7fc; font-size: .81rem; font-weight: 600; color: #34445a; height: 100%; }
         #safety-process .process-steps { border-top: 1px solid #e8edf4; }
         #safety-process .process-step { display: flex; align-items: flex-start; gap: 14px; padding: 12px 0; border-bottom: 1px solid #e8edf4; }
@@ -146,7 +152,6 @@
         #safety-process .process-step p { font-size: .8rem; color: #687589; margin: 0; line-height: 1.5; }
         #safety-process .process-company { background: #f4f7fb; border: 1px solid #e8edf4; }
         @media (max-width: 575.98px) {
-            #safety-process .process-photo { height: 205px; }
             #safety-process .process-feature { font-size: .77rem; }
         }
     </style>
