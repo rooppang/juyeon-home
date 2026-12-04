@@ -137,13 +137,7 @@
         /* 현장 중심 안전관리 프로세스 - 이 섹션에만 적용 */
         #safety-process .process-card { border: 1px solid #e4ebf4; background: #fff; }
         #safety-process .process-eyebrow { color: #004ea2; font-size: .76rem; font-weight: 800; letter-spacing: .075em; }
-        #safety-process .process-photo {
-            width: 100%;
-            height: auto;
-            object-fit: contain;
-            border-radius: 12px;
-            display: block;
-        }
+        #safety-process .process-photo { width: 100%; height: auto; object-fit: contain; border-radius: 12px; display: block; margin: 0 auto; background: #f8fafc; }
         #safety-process .process-feature { padding: 10px 9px; border-radius: 9px; background: #f3f7fc; font-size: .81rem; font-weight: 600; color: #34445a; height: 100%; }
         #safety-process .process-steps { border-top: 1px solid #e8edf4; }
         #safety-process .process-step { display: flex; align-items: flex-start; gap: 14px; padding: 12px 0; border-bottom: 1px solid #e8edf4; }
@@ -151,6 +145,10 @@
         #safety-process .process-step h6 { font-size: .94rem; font-weight: 700; margin: 0 0 3px; }
         #safety-process .process-step p { font-size: .8rem; color: #687589; margin: 0; line-height: 1.5; }
         #safety-process .process-company { background: #f4f7fb; border: 1px solid #e8edf4; }
+        #safety-process .process-specialty { display: flex; align-items: center; gap: 9px; min-height: 64px; padding: 10px; border-radius: 9px; background: #f3f7fc; }
+        #safety-process .process-specialty > i { font-size: 1.1rem; flex: 0 0 22px; text-align: center; }
+        #safety-process .process-specialty strong { display: block; font-size: .82rem; line-height: 1.35; }
+        #safety-process .process-specialty span { display: block; margin-top: 3px; font-size: .73rem; line-height: 1.35; color: #687589; }
         @media (max-width: 575.98px) {
             #safety-process .process-feature { font-size: .77rem; }
         }
@@ -239,7 +237,7 @@
                             <p class="text-muted small mb-0">수변전설비와 주요 전기설비의 운전 상태를 확인하고, 필요한 계측을 통해 위험요소를 사전에 파악합니다.</p>
                         </div>
                         <div class="px-4">
-                            <img src="biz-safety2.jpg" class="process-photo w-100" alt="전기설비 점검 작업 이미지">
+                            <img src="biz-safety2.JPG" class="process-photo w-100" alt="전기설비 점검 작업 이미지">
                         </div>
                         <div class="p-4 pt-3 mt-auto">
                             <div class="row g-2">
@@ -264,6 +262,17 @@
                             <div class="process-step"><span class="process-number">02</span><div><h6>점검 계획 수립</h6><p>사업장별 점검 범위와 주기, 작업 조건 검토</p></div></div>
                             <div class="process-step"><span class="process-number">03</span><div><h6>점검 및 결과 기록</h6><p>전기설비 계측·점검 결과와 개선 필요사항 정리</p></div></div>
                             <div class="process-step"><span class="process-number">04</span><div><h6>지속적인 안전관리</h6><p>개선사항 안내와 후속 점검 등 관리 지원</p></div></div>
+                        </div>
+
+                        <!-- 핵심 관리 서비스: 우측 카드 중간 여백 활용 -->
+                        <div class="process-specialties mb-3" aria-label="핵심 전기안전관리 서비스">
+                            <h6 class="fw-bold mb-2"><i class="fas fa-shield-alt text-primary-custom me-2"></i>현장 특성에 맞춘 전문 안전관리</h6>
+                            <div class="row g-2">
+                                <div class="col-6"><div class="process-specialty"><i class="far fa-calendar-check text-primary-custom"></i><div><strong>법정 정기점검</strong><span>월차·분기·반기·연차</span></div></div></div>
+                                <div class="col-6"><div class="process-specialty"><i class="fas fa-thermometer-half text-primary-custom"></i><div><strong>정밀 계측진단</strong><span>열화상·절연·접지 측정</span></div></div></div>
+                                <div class="col-6"><div class="process-specialty"><i class="far fa-file-alt text-primary-custom"></i><div><strong>점검 기록관리</strong><span>직무고시 및 결과보고</span></div></div></div>
+                                <div class="col-6"><div class="process-specialty"><i class="fas fa-headset text-primary-custom"></i><div><strong>긴급 상황 대응</strong><span>전기설비 이상·장애 대응</span></div></div></div>
+                            </div>
                         </div>
 
                         <div class="process-company p-3 rounded-3 mt-auto mb-3">
