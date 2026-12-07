@@ -134,6 +134,19 @@
             gap: 8px;
         }
 
+        /* 카카오톡 1:1 상담 버튼 (상단 / 우측 하단 공통) */
+        .btn-kakao, .kakao-floating-btn {
+            background-color: #FEE500;
+            border: 1px solid #FEE500;
+            color: #191919;
+        }
+        .btn-kakao:hover, .btn-kakao:focus,
+        .kakao-floating-btn:hover, .kakao-floating-btn:focus {
+            background-color: #F4DC00;
+            border-color: #F4DC00;
+            color: #191919;
+        }
+
         /* 현장 중심 안전관리 프로세스 - 이 섹션에만 적용 */
         #safety-process .process-card { border: 1px solid #e4ebf4; background: #fff; }
         #safety-process .process-eyebrow { color: #004ea2; font-size: .76rem; font-weight: 800; letter-spacing: .075em; }
@@ -201,6 +214,11 @@
                         </a>
                         <a href="tel:055-245-7100" class="btn btn-outline-light btn-lg fw-bold px-4 py-3 rounded-pill">
                             <i class="fas fa-phone-alt me-2"></i>전화 상담 055-245-7100
+                        </a>
+                        <!-- 1:1 카카오톡 상담: 실제 링크는 하단 KAKAO_CHAT_URL에 한 번만 입력 -->
+                        <a href="#" data-kakao-chat target="_blank" rel="noopener noreferrer"
+                           class="btn btn-kakao btn-lg fw-bold px-4 py-3 rounded-pill shadow">
+                            <i class="fas fa-comment me-2" aria-hidden="true"></i>카카오톡 상담
                         </a>
                     </div>
                 </div>
@@ -718,6 +736,10 @@
 
     <!-- 우측 하단 플로팅 버튼 -->
     <div class="floating-bar">
+        <a href="#" data-kakao-chat target="_blank" rel="noopener noreferrer"
+           class="floating-btn kakao-floating-btn" aria-label="카카오톡 1대1 상담 열기">
+            <i class="fas fa-comment" aria-hidden="true"></i> 카카오톡 상담
+        </a>
         <a href="#calculator" class="floating-btn bg-white text-primary-custom border border-primary">
             <i class="fas fa-calculator"></i> 간편견적
         </a>
@@ -835,6 +857,21 @@
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     <script>
+        // 카카오톡 상담방 링크 설정: 아래 따옴표 사이에 실제 링크를 입력하세요.
+        // 오픈채팅 예: https://open.kakao.com/o/XXXXXXXX
+        // 카카오톡 채널 상담 링크도 설정 가능합니다: https://pf.kakao.com/_XXXXXXXX/chat
+	const KAKAO_CHAT_URL = 'https://open.kakao.com/o/sN1Gam0i';
+        document.querySelectorAll('[data-kakao-chat]').forEach(link => {
+            if (/^https:\/\/(open\.kakao\.com\/o\/|pf\.kakao\.com\/)/i.test(KAKAO_CHAT_URL)) {
+                link.href = KAKAO_CHAT_URL;
+            } else {
+                link.addEventListener('click', event => {
+                    event.preventDefault();
+                    alert('카카오톡 상담방 주소가 아직 등록되지 않았습니다.');
+                });
+            }
+        });
+
         // 1. 발전설비 체크박스 토글
         document.getElementById('hasGen').addEventListener('change', function() {
             document.getElementById('genKwWrap').classList.toggle('d-none', !this.checked);
