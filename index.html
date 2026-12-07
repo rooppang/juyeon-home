@@ -46,11 +46,15 @@ html, body {
             .section-padding { padding: 100px 0; } /* PC 패딩 원복 */
             .section-title { margin-bottom: 60px; font-size: 2.5rem; }
             
-            .hero-section {
-                height: 75vh;
-                min-height: 600px;
-                padding: 0; /* PC에서는 flex 정렬을 사용하므로 패딩 불필요 */
-            }
+        .hero-section {
+            height: calc(75vh - 100px);
+            min-height: 500px;
+            padding: 0;
+        }
+        
+        .hero-section .container {
+            transform: translateY(50px);
+        }
             .hero-title { font-size: 3.5rem; } /* PC 폰트 크기 원복 */
             .hero-desc { font-size: 1.25rem; }
         }
