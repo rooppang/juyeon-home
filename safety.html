@@ -1027,6 +1027,39 @@
                 btn.innerHTML = originalText;
             }
         });
+		// 6. 방문 및 주요 버튼 클릭 카운트 (구글 시트 연동)
+        (function() {
+            const TRACKER_URL = https://script.google.com/macros/s/AKfycbwQql390IfCXSDrXb3KMvDnOMCC5pzusSp_f14g2WIG22QB4ZkJfhnxmz0-8HCygLbx/exec;
+            const device = /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent) ? '모바일' : 'PC';
+            let ref = '직접 접속';
+            if (document.referrer) {
+                try { ref = new URL(document.referrer).hostname; } catch (e) { ref = document.referrer; }
+            }
+
+            function logEvent(eventName) {
+                const params = new URLSearchParams({
+                    page: '전기안전관리(safety)',
+                    event: eventName,
+                    device: device,
+                    ref: ref
+                });
+                fetch(`${TRACKER_URL}?${params.toString()}`, { mode: 'no-cors', keepalive: true });
+            }
+
+            // 페이지 진입 기록
+            logEvent('방문');
+
+            // 주요 버튼 클릭 기록
+            document.getElementById('btnCalc')?.addEventListener('click', () => logEvent('간편견적_클릭'));
+            document.querySelectorAll('[data-kakao-chat]').forEach(el => {
+                el.addEventListener('click', () => logEvent('카카오톡_클릭'));
+            });
+            document.querySelectorAll('a[href^="tel:"]').forEach(el => {
+                el.addEventListener('click', () => logEvent('전화상담_클릭'));
+            });
+            document.getElementById('consultForm')?.addEventListener('submit', () => logEvent('상담폼_접수'));
+        })();
     </script>
+	
 </body>
 </html>
